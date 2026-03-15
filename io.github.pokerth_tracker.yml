@@ -1,0 +1,54 @@
+app-id: io.github.pokerth_tracker
+runtime: org.freedesktop.Platform
+runtime-version: '23.08'
+sdk: org.freedesktop.Sdk
+
+command: pokerth-tracker
+
+finish-args:
+  # Affichage X11 (nécessaire pour le HUD overlay sur PokerTH)
+  - --share=ipc
+  - --socket=x11
+  # Accès aux logs PokerTH
+  - --filesystem=~/.pokerth/log:ro
+  # Accès à la base de données de l'application
+  - --filesystem=~/.pokerth_tracker
+  # Rendu graphique (accélération GPU optionnelle)
+  - --device=dri
+
+modules:
+  # ── Dépendances Python ────────────────────────────────────────────────────
+  # Sources générées avec flatpak-pip-generator, URLs et sha256 fixes pour Flathub
+  - python3-pyqt6.json
+
+  # ── Application ───────────────────────────────────────────────────────────
+  - name: pokerth-tracker
+    buildsystem: simple
+    build-commands:
+      # Copie du code source
+      - install -d /app/share/pokerth-tracker
+      - cp main.py config.py /app/share/pokerth-tracker/
+      - cp -r src /app/share/pokerth-tracker/src
+
+      # Script de lancement
+      - install -Dm755 flatpak/pokerth-tracker.sh /app/bin/pokerth-tracker
+
+      # Fichier .desktop
+      - install -Dm644 flatpak/io.github.pokerth_tracker.desktop
+          /app/share/applications/io.github.pokerth_tracker.desktop
+
+      # Icônes
+      - install -Dm644 appimage/pokerth-tracker.png
+          /app/share/icons/hicolor/256x256/apps/io.github.pokerth_tracker.png
+      - install -Dm644 appimage/pokerth-tracker.svg
+          /app/share/icons/hicolor/scalable/apps/io.github.pokerth_tracker.svg
+
+      # AppStream metainfo
+      - install -Dm644 flatpak/io.github.pokerth_tracker.metainfo.xml
+          /app/share/metainfo/io.github.pokerth_tracker.metainfo.xml
+
+    sources:
+      - type: git
+        url: https://github.com/MCNCHEESYF/pokerth-tracker
+        tag: v1.1.3
+        commit: 7b439916bf337f04cbb9da76d08a052222bd4311

@@ -1,0 +1,24 @@
+{
+  "name": "python3-pyqt6",
+  "buildsystem": "simple",
+  "build-commands": [
+    "pip3 install --prefix=/app --no-index --find-links=. pyqt6"
+  ],
+  "sources": [
+    {
+      "type": "file",
+      "url": "https://files.pythonhosted.org/packages/d5/78/92f3c46440a83ebe22ae614bd6792e7b052bcb58ff128f677f5662015184/pyqt6-6.9.1-cp39-abi3-manylinux_2_28_x86_64.whl",
+      "sha256": "37884df27f774e2e1c0c96fa41e817a222329b80ffc6241725b0dc8c110acb35"
+    },
+    {
+      "type": "file",
+      "url": "https://files.pythonhosted.org/packages/a8/07/21f7dc188e35b46631707f3b40ace5643a0e03a8e1e446854826d08a04ae/pyqt6_qt6-6.9.2-py3-none-manylinux_2_28_x86_64.whl",
+      "sha256": "9abfc0ee4a8293a6442128ae3f87f68e82e2a949d7b9caabd98c86ba5679ab48"
+    },
+    {
+      "type": "file",
+      "url": "https://files.pythonhosted.org/packages/d5/0d/6ee861c53f3f7e6c5dd34a441d17aad1dfb3d50ce1f1a024cc9194ac3db3/pyqt6_sip-13.11.1-cp311-cp311-manylinux1_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "6aa6c15ad3a9bb86e69119baff77b4ac17c47e55ee567abff616a4652051a6cc"
+    }
+  ]
+}
